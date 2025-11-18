@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Glow</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body { font-family:'Poppins', sans-serif; background:#fff; color:#333; }
+
+    /* Fuentes personalizadas (para Canva / referencia visual) */
+    .font-peekish { font-family:'Peekish', 'Poppins', sans-serif; }
+    .font-seasons { font-family:'The Seasons', 'Poppins', serif; }
+    .font-agrandir { font-family:'Agrandir', 'Poppins', sans-serif; }
+    .font-coco { font-family:'Coco Gothic', 'Poppins', sans-serif; }
+
+    header {
+        background: linear-gradient(135deg,#ffe6f0,#ffb3d1);
+        text-align:center;
+        padding:80px 20px 60px;
+    }
+
+    .profile-wrapper{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:10px;
+        margin-bottom:25px;
+    }
+
+    .profile-wrapper img{
+        width:120px;
+        height:120px;
+        border-radius:50%;
+        object-fit:cover;
+        border:3px solid #ff4da6;
+        box-shadow:0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .profile-name{
+        font-weight:600;
+        font-size:1rem;
+        color:#ff1a75;
+    }
+
+    header h1 { 
+        font-size:3rem; 
+        color:#ff1a75; 
+        margin-bottom:5px;
+    }
+
+    .logo-subtitle{
+        font-size:0.9rem;
+        letter-spacing:0.12em;
+        text-transform:uppercase;
+        color:#b30059;
+        margin-bottom:10px;
+    }
+
+    header .tagline {
+        font-size:1.3rem;
+        margin-bottom:5px;
+    }
+
+    header .script-line{
+        font-size:1.1rem;
+        margin-top:5px;
+    }
+
+    section { max-width:1200px; margin:0 auto; padding:50px 20px; }
+
+    h2 { text-align:center; color:#ff4da6; font-size:2.2rem; margin-bottom:40px; }
+
+    .packages { 
+        display:grid; 
+        grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); 
+        gap:30px; 
+    }
+
+    .package-card {
+        background:#fff0f6; 
+        border:2px solid #ffb3d1; 
+        border-radius:20px;
+        padding:30px 25px; 
+        box-shadow:0 6px 15px rgba(0,0,0,0.08);
+        transition: transform 0.3s, box-shadow 0.3s;
+        display:flex; 
+        flex-direction:column; 
+        justify-content:space-between;
+    }
+    .package-card:hover { 
+        transform:translateY(-10px); 
+        box-shadow:0 12px 25px rgba(0,0,0,0.15); 
+    }
+
+    .package-title{
+        display:flex;
+        flex-direction:column;
+        gap:3px;
+        margin-bottom:15px;
+    }
+
+    .package-title h3 { 
+        color:#ff1a75; 
+        font-size:1.5rem; 
+    }
+
+    .package-sub{
+        font-size:0.9rem;
+        color:#b30059;
+    }
+
+    .package-card ul { 
+        list-style-type: disc; 
+        padding-left:20px; 
+        margin-bottom:20px; 
+    }
+    .package-card ul li{
+        margin-bottom:5px;
+    }
+
+    .package-card p { 
+        font-weight:600; 
+        margin-bottom:20px; 
+    }
+    .package-card button {
+        background-color:#ff4da6; 
+        color:#fff; 
+        border:none; 
+        padding:12px 25px;
+        border-radius:50px; 
+        font-size:1rem; 
+        cursor:pointer; 
+        transition:0.3s;
+    }
+    .package-card button:hover { background-color:#e60082; }
+
+    .extra-section { 
+        margin-top:60px; 
+        background:#fff0f6; 
+        border:2px dashed #ff4da6; 
+        border-radius:20px; 
+        padding:30px 25px; 
+    }
+    .extra-section h3{
+        color:#ff1a75;
+        margin-bottom:15px;
+    }
+    .extra-section ul { 
+        list-style-type: circle; 
+        padding-left:20px; 
+    }
+    .extra-section ul li{
+        margin-bottom:5px;
+    }
+
+    /* CTA final */
+    .cta-section { 
+        background: linear-gradient(135deg,#ffe6f0,#ffb3d1); 
+        text-align:center; 
+        padding:60px 20px; 
+        margin-top:50px; 
+    }
+    .cta-section h2 { 
+        font-size:2rem; 
+        margin-bottom:15px; 
+    }
+    .cta-section p{
+        margin-bottom:25px;
+        font-size:1rem;
+    }
+    .cta-section a { 
+        text-decoration:none; 
+        background:#ff4da6; 
+        color:#fff; 
+        padding:15px 35px; 
+        border-radius:50px; 
+        font-size:1.1rem; 
+        transition:0.3s; 
+        display:inline-block;
+    }
+    .cta-section a:hover { background-color:#e60082; }
+
+    /* Testimonios */
+    #testimonials { 
+        padding:50px 20px; 
+        background:#ffe6f0; 
+        border-top:2px solid #ffb3d1; 
+        border-bottom:2px solid #ffb3d1;
+    }
+    .testimonial-slider { 
+        position:relative; 
+        max-width:800px; 
+        margin:0 auto 40px auto; 
+        overflow:hidden; 
+    }
+    .testimonial { 
+        display:none; 
+        min-width:100%; 
+        box-sizing:border-box; 
+        padding:20px; 
+        background:#fff0f6; 
+        border-radius:15px; 
+        text-align:center; 
+        margin-bottom:20px; 
+    }
+    .testimonial p { 
+        font-style:italic; 
+        margin-bottom:10px; 
+    }
+    .testimonial h4 { 
+        font-weight:600; 
+        color:#ff1a75; 
+    }
+
+    .testimonial-form { 
+        max-width:600px; 
+        margin:0 auto; 
+        text-align:center; 
+    }
+    .testimonial-form h3 { 
+        color:#ff4da6; 
+        margin-bottom:20px; 
+    }
+    .testimonial-form form { 
+        display:flex; 
+        flex-direction:column; 
+        gap:15px; 
+    }
+    .testimonial-form input, 
+    .testimonial-form textarea { 
+        padding:10px; 
+        border-radius:10px; 
+        border:1px solid #ffb3d1; 
+        font-size:1rem; 
+    }
+    .testimonial-form button { 
+        background-color:#ff4da6; 
+        color:#fff; 
+        border:none; 
+        padding:12px 20px; 
+        border-radius:50px; 
+        cursor:pointer; 
+        font-size:1rem; 
+        transition:0.3s; 
+    }
+    .testimonial-form button:hover { 
+        background-color:#e60082; 
+    }
+
+    footer{
+        text-align:center;
+        padding:20px 10px;
+        font-size:0.9rem;
+        color:#777;
+        background:#fff;
+    }
+
+    @media (max-width:768px){
+        header h1 { font-size:2.2rem; }
+        .package-card { padding:20px 15px; }
+        .profile-wrapper img{
+            width:100px;
+            height:100px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="profile-wrapper">
+        <!-- CAMBIA "perfil.jpg" POR TU FOTO REAL -->
+        <img src="perfil.jpg" alt="Perfil Virtual Glow">
+        <div class="profile-name font-agrandir">Diane · Virtual Glow</div>
+    </div>
+
+    <h1 class="font-peekish">Virtual Glow</h1>
+    <div class="logo-subtitle font-coco">Social Media Studio · Asistencia Virtual Creativa</div>
+    <p class="tagline font-agrandir">Packs diseñados para elevar tu Instagram al nivel que tu marca merece.</p>
+    <p class="script-line font-seasons">Tú grabas lo tuyo, yo lo convierto en Glow ✨</p>
+</header>
+
+<section>
+    <h2>Elige tu Pack</h2>
+    <div class="packages">
+
+        <!-- Glow Mini -->
+        <div class="package-card">
+            <div class="package-title">
+                <h3 class="font-peekish">Glow Mini</h3>
+                <span class="package-sub font-seasons">
+                    Perfecto para iniciar y mantener tu IG bonito y activo.
+                </span>
+            </div>
+            <ul class="font-agrandir">
+                <li>Organización visual del feed para que se vea más profesional.</li>
+                <li>Publicaciones y programación de contenido que representan tu esencia.</li>
+                <li>Monitoreo de qué funciona / qué no funciona.</li>
+                <li>Diseño de posts y stories alineados a la marca.</li>
+                <li>Edición de videos simples (reels o TikTok: cortes + texto).</li>
+                <li>POVs, captions, hooks y textos personalizados.</li>
+            </ul>
+            <p class="font-agrandir"><strong>Contenido semanal:</strong> 3 piezas (post/reel/carrusel combinados).</p>
+            <button>Seleccionar Glow Mini</button>
+        </div>
+
+        <!-- Glow Plus -->
+        <div class="package-card">
+            <div class="package-title">
+                <h3 class="font-peekish">Glow Plus</h3>
+                <span class="package-sub font-seasons">
+                    Más contenido, más presencia estética y más visibilidad.
+                </span>
+            </div>
+            <ul class="font-agrandir">
+                <li>Todo lo del Glow Mini.</li>
+                <li>Creación de flyers, menús, anuncios y promociones para IG.</li>
+                <li>Diseño de guías, PDFs o material visual para productos/servicios.</li>
+                <li>Brainstorming mensual de ideas de contenido adaptadas a la marca.</li>
+                <li>Subida de productos a Instagram Shop o webs.</li>
+                <li>Creación básica de documentos, inventarios, listas y precios.</li>
+            </ul>
+            <p class="font-agrandir"><strong>Contenido semanal:</strong> 4–5 piezas.</p>
+            <button>Seleccionar Glow Plus</button>
+        </div>
+
+        <!-- Glow Full -->
+        <div class="package-card">
+            <div class="package-title">
+                <h3 class="font-peekish">Glow Full</h3>
+                <span class="package-sub font-seasons">
+                    Este es el paquete estrella.
+                </span>
+            </div>
+            <ul class="font-agrandir">
+                <li>Si no tienes sitio web, lo creo para ti (sí, sin complicaciones).</li>
+                <li>Edición de un reel profesional usando tus clips.</li>
+                <li>Respuesta de mensajes y comentarios básicos.</li>
+                <li>Plantillas pre-hechas en Canva para uso constante.</li>
+                <li>Campañas: sorteos, lanzamientos, promos y estrategias mensuales.</li>
+            </ul>
+            <p class="font-agrandir"><strong>Contenido semanal:</strong> 6–7 piezas (casi diario).</p>
+            <button>Seleccionar Glow Full</button>
+        </div>
+
+    </div>
+
+    <!-- Extra -->
+    <div class="extra-section font-agrandir">
+        <h3 class="font-peekish">Extras Disponibles</h3>
+        <ul>
+            <li>Creación de mini web para tus productos o servicios.</li>
+            <li>Ideas de promociones mensuales.</li>
+            <li>Packs de stories diarias (5–10 stories semanales).</li>
+            <li>Edición de reels extra.</li>
+            <li>Ideas listas para grabar (10 ideas de reels adaptadas al negocio).</li>
+            <li>Fotos editadas de productos.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <h2 class="font-peekish">¿Lista para encender tu Glow?</h2>
+    <p class="font-agrandir">Cuéntame de tu marca y armamos el pack perfecto para ti.</p>
+    <a href="mailto:virtualglowservicesd10@gmail.com" class="font-agrandir">
+        Envíame un mensaje para empezar
+    </a>
+</section>
+
+<!-- Testimonios al final -->
+<section id="testimonials">
+    <h2>Lo que dicen nuestras marcas Glow</h2>
+    <div class="testimonial-slider">
+        <div class="testimonial" style="display:block;">
+            <p>"Desde que empecé con Virtual Glow, mi Instagram se ve mucho más profesional y elegante. ¡Mis seguidores lo notaron de inmediato!"</p>
+            <h4>Daimarian Arias, Miami, FL</h4>
+        </div>
+        <div class="testimonial">
+            <p>"Me encanta el Glow Plus, ahora tengo contenido constante y mis ventas online han subido. Súper recomendable."</p>
+            <h4>Maria Tereza, Louisville, KY</h4>
+        </div>
+        <div class="testimonial">
+            <p>"El Glow Full es increíble, no sabía que mi feed podía lucir así. Además, la atención es súper personalizada."</p>
+            <h4>Carmen Sheyla, Houston, TX</h4>
+        </div>
+        <div class="testimonial">
+            <p>"Antes tardaba horas en organizar mi contenido. Con Virtual Glow todo es rápido, profesional y bonito."</p>
+            <h4>Osvaldo Quintana, Orlando, FL</h4>
+        </div>
+        <div class="testimonial">
+            <p>"Mis historias y reels nunca habían lucido tan bien. Me siento orgullosa de mi Instagram ahora."</p>
+            <h4>Yessika Hernandez, Lexington, KY</h4>
+        </div>
+    </div>
+
+    <div class="testimonial-form">
+        <h3>¿Quieres dejar tu reseña?</h3>
+        <form id="addTestimonial">
+            <input type="text" placeholder="Nombre" required>
+            <input type="text" placeholder="Ciudad" required>
+            <textarea placeholder="Tu comentario..." required></textarea>
+            <button type="submit">Enviar reseña</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    © 2025 Virtual Glow. Todos los derechos reservados.
+</footer>
+
+</body>
+</html>
